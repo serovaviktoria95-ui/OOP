@@ -50,6 +50,9 @@ class GradeBookTest {
     @Test
     void testCanGetHonorDiploma() {
         final GradeBook book = new GradeBook(FinancialType.BUDGET);
+        for (int i = 1; i < 8; i++) {
+            book.addSemester(new Semester(i));
+        }
         Semester semester = new Semester(8);
 
         semester.addRecord(new GradeRecord(
@@ -101,6 +104,9 @@ class GradeBookTest {
 
         book.addSemester(first);
         book.addSemester(second);
+        for (int i = 3; i < 8; i++) {
+            book.addSemester(new Semester(i));
+        }
         book.addSemester(eighth);
 
         assertTrue(book.canGetHonorDiploma());
