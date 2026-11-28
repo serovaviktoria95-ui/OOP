@@ -8,27 +8,25 @@ import java.util.List;
 public class GradeBook {
     private final List<Semester> semesters;
     private final FinancialType financialType;
-    private int currentSemester;
     private static final int MAX_SEMESTERS = 8;
 
     /** Создать пустую зачетную книжку. */
     public GradeBook(FinancialType financialType) {
         this.semesters = new ArrayList<>();
         this.financialType = financialType;
-        this.currentSemester = 1;
     }
 
     /** Добавить новый семестр. */
     public void addSemester(Semester semester) {
-        semesters.add(semester);
-    }
-
-    /** Перейти к следующему семестру. */
-    public void nextSemester() {
-        if (currentSemester >= MAX_SEMESTERS) {
+        if (semesters.size() >= MAX_SEMESTERS) {
             throw new IllegalStateException("Достигнут последний семестр");
         }
-        currentSemester++;
+
+        if (semester.getNum() != semesters.size() + 1) {
+            throw new IllegalArgumentException("Некорректный номер семестра");
+        }
+
+        semesters.add(semester);
     }
 
     /** Текущий средний балл за время обучения. */
@@ -110,7 +108,7 @@ public class GradeBook {
         }
 
         return semesters.stream()
-                .filter(semester -> semester.getNum() == currentSemester - 1)
+                .filter(semester -> semester.getNum() == semesters.size() - 1)
                 .findFirst()
                 .filter(Semester::isCompleted)
                 .map(semester -> semester.getRecords().stream()
