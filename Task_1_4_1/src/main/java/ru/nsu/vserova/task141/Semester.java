@@ -11,6 +11,10 @@ public class Semester {
 
     /** Создать запись о семестре. */
     public Semester(int num) {
+        if (num < 1 || num > 8) {
+            throw new IllegalArgumentException(
+                    "Номер семестра должен быть от 1 до 8");
+        }
         this.num = num;
         this.records = new ArrayList<>();
         this.completed = false;

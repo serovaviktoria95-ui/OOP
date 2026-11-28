@@ -43,7 +43,7 @@ class GradeBookTest {
 
         book.addSemester(first);
         book.addSemester(second);
-        book.setCurrentSemester(3);
+        book.nextSemester();
 
         assertTrue(book.canChangeFinancialType());
     }
@@ -65,7 +65,7 @@ class GradeBookTest {
                 ExamType.TEST, Grades.PASSED, true));
 
         book.addSemester(semester);
-        book.setCurrentSemester(8);
+        book.nextSemester();
 
         assertTrue(book.canGetHonorDiploma());
     }
@@ -121,7 +121,7 @@ class GradeBookTest {
 
         book.addSemester(semester);
         book.addSemester(new Semester(2));
-        book.setCurrentSemester(2);
+        book.nextSemester();
 
         assertTrue(book.canGetIncreasedScholarship());
     }

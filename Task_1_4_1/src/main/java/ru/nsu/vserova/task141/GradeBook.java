@@ -1,6 +1,7 @@
 package ru.nsu.vserova.task141;
 
 import java.util.ArrayList;
+import java.util.stream.IntStream;
 import java.util.List;
 
 /** Основной класс работы с зачетной книжкой. */
@@ -8,6 +9,7 @@ public class GradeBook {
     private final List<Semester> semesters;
     private final FinancialType financialType;
     private int currentSemester;
+    private static final int MAX_SEMESTERS = 8;
 
     /** Создать пустую зачетную книжку. */
     public GradeBook(FinancialType financialType) {
@@ -21,29 +23,23 @@ public class GradeBook {
         semesters.add(semester);
     }
 
-    /** Установить текущий семестр. */
-    public void setCurrentSemester(int currentSemester) {
-        this.currentSemester = currentSemester;
+    /** Перейти к следующему семестру. */
+    public void nextSemester() {
+        if (currentSemester >= MAX_SEMESTERS) {
+            throw new IllegalStateException("Достигнут последний семестр");
+        }
+        currentSemester++;
     }
 
     /** Текущий средний балл за время обучения. */
     public double averageGrade() {
-        int sum = 0;
-        int cnt = 0;
-
-        for (Semester semester : semesters) {
-            for (GradeRecord record : semester.getRecords()) {
-                Grades grade = record.getGrade();
-                if (grade != null && grade.isNumeric()) {
-                    cnt++;
-                    sum += grade.getValue();
-                }
-            }
-        }
-        if (cnt == 0) {
-            return 0;
-        }
-        return (double) sum / cnt;
+        return semesters.stream()
+                .flatMap(semester -> semester.getRecords().stream())
+                .map(GradeRecord::getGrade)
+                .filter(grade -> grade != null && grade.isNumeric())
+                .mapToInt(Grades::getValue)
+                .average()
+                .orElse(0.0);
     }
 
     /** Возможность перевода с платной основы на бюджетную. */
@@ -52,75 +48,59 @@ public class GradeBook {
             return false;
         }
 
-        int cnt = 0;
-        for (int i = semesters.size() - 1; i >= 0; i--) {
-            Semester semester = semesters.get(i);
-            if (!semester.isCompleted()) {
-                continue;
-            }
+        List<Semester> lastSemesters = IntStream
+                .range(0, semesters.size())
+                .mapToObj(i -> semesters.get(semesters.size() - 1 - i))
+                .filter(Semester::isCompleted)
+                .limit(2)
+                .toList();
 
-            for (GradeRecord record : semester.getRecords()) {
-                if (record.getExamType() == ExamType.EXAM) {
-                    if (record.getGrade() == Grades.SATISFIED
-                            || record.getGrade() == Grades.UNSATISFIED) {
-                        return false;
-                    }
-                }
-                if (record.getExamType() == ExamType.DIFFERENTIATED_TEST) {
-                    if (record.getGrade() == Grades.UNSATISFIED) {
-                        return false;
-                    }
-                }
-            }
-            cnt++;
-
-            if (cnt == 2) {
-                return true;
-            }
-        }
-        return false;
+        return lastSemesters.size() == 2
+                && lastSemesters.stream()
+                .flatMap(semester -> semester.getRecords().stream())
+                .filter(record -> record.getExamType() == ExamType.EXAM
+                        || record.getExamType() == ExamType.DIFFERENTIATED_TEST)
+                .allMatch(record -> record.getGrade() == Grades.GOOD
+                        || record.getGrade() == Grades.EXCELLENT);
     }
 
     /** Возможность получить красный диплом. */
     public boolean canGetHonorDiploma() {
-        int cnt = 0;
-        int excellent = 0;
-        int remaining = 0;
-        for (Semester semester : semesters) {
-            for (GradeRecord record : semester.getRecords()) {
-                Grades grade = record.getGrade();
+        List<GradeRecord> records = semesters.stream()
+                .flatMap(semester -> semester.getRecords().stream())
+                .toList();
 
-                if (record.getExamType() == ExamType.TEST || !record.isFinalAssessment()) {
-                    continue;
-                }
+        boolean hasBadGrades = records.stream()
+                .anyMatch(record ->
+                        (record.getExamType() == ExamType.QUALIFYING_WORK
+                                && record.getGrade() != Grades.EXCELLENT
+                                && record.getGrade() != null)
+                                || ((record.getExamType() == ExamType.DIFFERENTIATED_TEST
+                                || record.getExamType() == ExamType.EXAM)
+                                && (record.getGrade() == Grades.UNSATISFIED
+                                || record.getGrade() == Grades.SATISFIED
+                                || record.getGrade() == Grades.NOT_PASSED)));
 
-                if (record.getExamType() == ExamType.QUALIFYING_WORK
-                        && (grade != Grades.EXCELLENT && grade != null)) {
-                    return false;
-                }
-
-                if ((record.getExamType() == ExamType.DIFFERENTIATED_TEST
-                        || record.getExamType() == ExamType.EXAM)
-                        && (grade == Grades.UNSATISFIED
-                        || grade == Grades.SATISFIED
-                        || grade == Grades.NOT_PASSED)) {
-                    return false;
-                }
-
-                if (grade == Grades.EXCELLENT) {
-                    excellent++;
-                }
-
-                if (grade == null) {
-                    remaining++;
-                }
-                cnt++;
-            }
-        }
-        if (cnt == 0) {
+        if (hasBadGrades) {
             return false;
         }
-        return (double) (excellent + remaining) / cnt >= 0.75;
+
+        List<GradeRecord> finalRecords = records.stream()
+                .filter(record -> record.getExamType() != ExamType.TEST)
+                .filter(GradeRecord::isFinalAssessment)
+                .toList();
+
+        long cnt = finalRecords.size();
+
+        long excellent = finalRecords.stream()
+                .filter(record -> record.getGrade() == Grades.EXCELLENT)
+                .count();
+
+        long remaining = finalRecords.stream()
+                .filter(record -> record.getGrade() == null)
+                .count();
+
+        return cnt != 0 && (double) (excellent + remaining) / cnt >= 0.75;
     }
 
     /** Возможность получения повышенной стипендии. */
@@ -128,26 +108,15 @@ public class GradeBook {
         if (financialType == FinancialType.PAID) {
             return false;
         }
-        for (Semester semester : semesters) {
-            if (semester.getNum() != currentSemester - 1) {
-                continue;
-            }
-            if (!semester.isCompleted()) {
-                return false;
-            }
 
-            for (GradeRecord record : semester.getRecords()) {
-                Grades grade = record.getGrade();
-
-                if (grade == Grades.GOOD
-                        || grade == Grades.SATISFIED
-                        || grade == Grades.UNSATISFIED
-                        || grade == Grades.NOT_PASSED) {
-                    return false;
-                }
-            }
-            return true;
-        }
-        return false;
+        return semesters.stream()
+                .filter(semester -> semester.getNum() == currentSemester - 1)
+                .findFirst()
+                .filter(Semester::isCompleted)
+                .map(semester -> semester.getRecords().stream()
+                        .map(GradeRecord::getGrade)
+                        .allMatch(grade -> grade == Grades.EXCELLENT
+                                || grade == Grades.PASSED))
+                .orElse(false);
     }
 }
