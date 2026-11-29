@@ -1,8 +1,8 @@
 package ru.nsu.vserova.task141;
 
 import java.util.ArrayList;
-import java.util.stream.IntStream;
 import java.util.List;
+import java.util.stream.IntStream;
 
 /** Основной класс работы с зачетной книжкой. */
 public class GradeBook {
