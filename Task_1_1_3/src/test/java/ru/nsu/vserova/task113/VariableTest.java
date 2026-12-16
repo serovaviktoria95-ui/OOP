@@ -1,6 +1,7 @@
 package ru.nsu.vserova.task113;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
@@ -30,5 +31,14 @@ class VariableTest {
     @Test
     void testEvalUndefinedThrows() {
         assertThrows(IllegalArgumentException.class, () -> new Variable("x").eval("y = 10"));
+    }
+
+    @Test
+    void testSimplify() {
+        Variable variable = new Variable("xyz");
+        Expression simplified = variable.simplify();
+
+        assertEquals("xyz", simplified.toString());
+        assertNotSame(variable, simplified);
     }
 }

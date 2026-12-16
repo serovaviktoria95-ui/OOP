@@ -36,26 +36,62 @@ public class Parser {
     }
 
     /**
-     * Проверяет, является ли символ буквой.
+     * Сложение и вычитание.
      */
     private boolean isLetter(char c) {
         return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
     }
 
     private Expression parseExpr() {
-        if (str.charAt(pos) == '(') {
-            pos++;                              // пропускаем '('
-            Expression left = parseExpr();      // левое подвыражение
-            char operation = str.charAt(pos++); // символ операции
-            Expression right = parseExpr();     // правое подвыражение
-            pos++;                              // пропускаем ')'
-            return switch (operation) {
+        Expression left = parseTerm();
+
+        while (pos < str.length() && (str.charAt(pos) == '+'
+                || str.charAt(pos) == '-')) {
+            char operation = str.charAt(pos++);
+            Expression right = parseTerm();
+
+            left = switch(operation) {
                 case '+' -> new Add(left, right);
                 case '-' -> new Sub(left, right);
+                default -> throw new RuntimeException("Неизвестный оператор");
+            };
+        }
+        return left;
+    }
+
+    /** Умножение и деление. */
+    private Expression parseTerm() {
+        Expression left = parseFactor();
+
+        while (pos < str.length() && (str.charAt(pos) == '*'
+                || str.charAt(pos) == '/')) {
+            char operation = str.charAt(pos++);
+            Expression right = parseFactor();
+
+            left = switch(operation) {
                 case '*' -> new Mul(left, right);
                 case '/' -> new Div(left, right);
-                default  -> throw new RuntimeException("Неизвестный оператор: " + operation);
+                default -> throw new RuntimeException("Неизвестный оператор");
             };
+        }
+        return left;
+    }
+
+    /** Числа, переменные и скобки. */
+    private Expression parseFactor() {
+        if (pos >= str.length()) {
+            throw new RuntimeException("Ожидалось выражение");
+        }
+
+        if (str.charAt(pos) == '(') {
+            pos++;
+            Expression e = parseExpr();
+
+            if (pos >= str.length() || str.charAt(pos) != ')') {
+                throw new RuntimeException("Ожидалась закрывающая скобка");
+            }
+            pos++;
+            return e;
         }
 
         // иначе — токен число или переменная

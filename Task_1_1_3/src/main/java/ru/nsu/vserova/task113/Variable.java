@@ -47,4 +47,10 @@ public class Variable extends Expression {
         }
         return vars.get(name);
     }
+
+    /** Создаем новую переменную, тк ее нельзя упростить. */
+    @Override
+    public Expression simplify() {
+        return new Variable(name);
+    }
 }

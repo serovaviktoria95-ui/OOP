@@ -49,4 +49,7 @@ public abstract class Expression {
      */
     @Override
     public abstract String toString();
+
+    /** Возвращает новое упрощенное выражение. */
+    public abstract Expression simplify();
 }
