@@ -42,6 +42,7 @@ public class Parser {
         return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
     }
 
+    /** Разбирает выражение, содержащее сложение и вычитание. */
     private Expression parseExpr() {
         Expression left = parseTerm();
 
@@ -50,7 +51,7 @@ public class Parser {
             char operation = str.charAt(pos++);
             Expression right = parseTerm();
 
-            left = switch(operation) {
+            left = switch (operation) {
                 case '+' -> new Add(left, right);
                 case '-' -> new Sub(left, right);
                 default -> throw new RuntimeException("Неизвестный оператор");
@@ -68,7 +69,7 @@ public class Parser {
             char operation = str.charAt(pos++);
             Expression right = parseFactor();
 
-            left = switch(operation) {
+            left = switch (operation) {
                 case '*' -> new Mul(left, right);
                 case '/' -> new Div(left, right);
                 default -> throw new RuntimeException("Неизвестный оператор");
