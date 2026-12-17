@@ -42,4 +42,37 @@ public class Mul extends BinaryOperation {
     protected int eval(Map<String, Integer> vars) {
         return left.eval(vars) * right.eval(vars);
     }
+
+    /** Создает новую операцию умножения с заданными операндами. */
+    @Override
+    protected BinaryOperation recreate(Expression left, Expression right) {
+        return new Mul(left, right);
+    }
+
+    /** Проверяет, является ли выражение числом с заданным значением. */
+    private boolean isNumber(Expression e, int value) {
+        return e instanceof Number
+                && ((Number) e).getValue() == value;
+    }
+
+    /** Умножение на 0 и 1. */
+    @Override
+    protected  Expression simplifyOp(Expression l, Expression r) {
+        // b. Если выражение представляет из себя умножение на 0, то оно
+        // заменяется на константу 0.
+        if (isNumber(l, 0) || isNumber(r, 0)) {
+            return new Number(0);
+        }
+
+        // c. Если выражение представляет из себя умножение на 1, то оно
+        // заменяется на второй множитель.
+        if (isNumber(l, 1)) {
+            return r;
+        }
+        if (isNumber(r, 1)) {
+            return l;
+        }
+
+        return super.simplifyOp(l, r);
+    }
 }

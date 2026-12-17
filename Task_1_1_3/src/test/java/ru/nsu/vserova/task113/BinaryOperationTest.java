@@ -39,23 +39,21 @@ class BinaryOperationTest {
     }
 
     @Test
-    void testSimplifyMultiplicationByZero() {
-        assertEquals("0",
-                new Mul(new Number(0), new Variable("x"))
-                        .simplify().toString());
-    }
+    void testRecreate() {
+        Expression x = new Variable("x");
+        Expression a = new Number(2);
+        Expression b = new Number(3);
 
-    @Test
-    void testSimplifyMultiplicationByOne() {
-        assertEquals("x",
-                new Mul(new Number(1), new Variable("x"))
-                        .simplify().toString());
-    }
+        assertEquals("(2+3)",
+                new Add(x, x).recreate(a, b).toString());
 
-    @Test
-    void testSimplifyEqualSubexpressions() {
-        assertEquals("0",
-                new Sub(new Variable("x"), new Variable("x"))
-                        .simplify().toString());
+        assertEquals("(2-3)",
+                new Sub(x, x).recreate(a, b).toString());
+
+        assertEquals("(2*3)",
+                new Mul(x, x).recreate(a, b).toString());
+
+        assertEquals("(2/3)",
+                new Div(x, x).recreate(a, b).toString());
     }
 }

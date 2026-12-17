@@ -24,6 +24,8 @@ public abstract class BinaryOperation extends Expression {
         this.right = right;
     }
 
+    /** Создает новую операцию того же типа. */
+    protected abstract BinaryOperation recreate(Expression left, Expression right);
     /**
      * Возвращает символ операции, который используется при печати.
      *
@@ -37,12 +39,6 @@ public abstract class BinaryOperation extends Expression {
         return "(" + left + symbol() + right + ")";
     }
 
-    /** Проверяет, является ли выражение числом с заданным значением. */
-    private boolean isNumber(Expression e, int value) {
-        return e instanceof Number
-                && ((Number) e).getValue() == value;
-    }
-
     /**
      * Упрощает бинарную операцию.
      */
@@ -51,50 +47,18 @@ public abstract class BinaryOperation extends Expression {
         Expression l = left.simplify();
         Expression r = right.simplify();
 
-        String op = symbol();
+        return simplifyOp(l, r); // вместо switch, чтобы каждый раз его не менять
+    }
 
-        // b. Если выражение представляет из себя умножение на 0, то оно
-        // заменяется на константу 0.
-        if (op.equals("*")) {
-            if (isNumber(l, 0) || isNumber(r, 0)) {
-                return new Number(0);
-            }
-
-            // с. Если выражение представляет из себя умножение на 1, то оно
-            // заменяется на второй множитель.
-            if (isNumber(l, 1)) {
-                return r;
-            }
-
-            if (isNumber(r, 1)) {
-                return l;
-            }
-        }
-
-        // d. Если выражение представляет из себя вычитание двух одинаковых
-        // подвыражений, то оно заменяется на константу 0.
-        if (op.equals("-")
-                && l.toString().equals(r.toString())) {
-            return new Number(0);
-        }
-
-        // Создание новой операции, тк если было например ((2+3)*x) => (5*x)
-        Expression result = switch (op) {
-            case "+" -> new Add(l, r);
-            case "-" -> new Sub(l, r);
-            case "*" -> new Mul(l, r);
-            case "/" -> new Div(l, r);
-            default -> throw new RuntimeException(
-                    "Неизвестная операция");
-        };
+    protected Expression simplifyOp(Expression l, Expression r) {
+        Expression res = recreate(l,r);
 
         // a. Если выражение можно вычислить без какого-либо означивания (т.е. в
         // нем нет переменных), то выражение заменяется на результат
         // вычисления.
         if (l instanceof Number && r instanceof Number) {
-            return new Number(result.eval("")); // передаем пустую строку тк перменных нет
+            return new Number(res.eval("")); // передаем пустую строку тк перменных нет
         }
-
-        return result;
+        return res;
     }
 }

@@ -15,4 +15,11 @@ class SubTest {
     void testDerivative() {
         assertEquals(1, new Sub(new Variable("x"), new Number(1)).derivative("x").eval(""));
     }
+
+    @Test
+    void testSimplifyEqualSubexpressions() {
+        assertEquals("0",
+                new Sub(new Variable("x"), new Variable("x"))
+                        .simplify().toString());
+    }
 }

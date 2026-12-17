@@ -40,4 +40,21 @@ public class Sub extends BinaryOperation {
     protected int eval(Map<String, Integer> vars) {
         return left.eval(vars) - right.eval(vars);
     }
+
+    /** Создает новую операцию вычитания с заданными операндами. */
+    @Override
+    protected BinaryOperation recreate(Expression left, Expression right) {
+        return new Sub(left, right);
+    }
+
+    /** d. Если выражение представляет из себя вычитание двух одинаковых
+     * подвыражений, то оно заменяется на константу 0. */
+    @Override
+    protected Expression simplifyOp(Expression l, Expression r) {
+
+        if (l.toString().equals(r.toString())) {
+            return new Number(0);
+        }
+        return super.simplifyOp(l, r);
+    }
 }
