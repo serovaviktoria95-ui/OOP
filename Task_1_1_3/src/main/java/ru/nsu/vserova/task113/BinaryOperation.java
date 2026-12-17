@@ -51,7 +51,7 @@ public abstract class BinaryOperation extends Expression {
     }
 
     protected Expression simplifyOp(Expression l, Expression r) {
-        Expression res = recreate(l,r);
+        Expression res = recreate(l, r);
 
         // a. Если выражение можно вычислить без какого-либо означивания (т.е. в
         // нем нет переменных), то выражение заменяется на результат
