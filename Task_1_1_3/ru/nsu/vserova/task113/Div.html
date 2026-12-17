@@ -66,6 +66,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#symbol()" tabindex="0">symbol()</a></li>
 <li><a href="#derivative(java.lang.String)" tabindex="0">derivative(String)</a></li>
 <li><a href="#eval(java.util.Map)" tabindex="0">eval(Map)</a></li>
+<li><a href="#recreate(ru.nsu.vserova.task113.Expression,ru.nsu.vserova.task113.Expression)" tabindex="0">recreate(Expression, Expression)</a></li>
 </ol>
 </li>
 </ol>
@@ -138,9 +139,15 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Вычисляет значение деления при заданном означивании переменных.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#symbol()" class="member-name-link">symbol</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="BinaryOperation.html" title="class in ru.nsu.vserova.task113">BinaryOperation</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#recreate(ru.nsu.vserova.task113.Expression,ru.nsu.vserova.task113.Expression)" class="member-name-link">recreate</a><wbr>(<a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;left,
+ <a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;right)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Создает новую операцию деления с заданными операндами.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#symbol()" class="member-name-link">symbol</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Возвращает символ операции деления.</div>
 </div>
 </div>
@@ -148,7 +155,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-ru.nsu.vserova.task113.BinaryOperation">Methods inherited from class&nbsp;<a href="BinaryOperation.html#method-summary" title="class in ru.nsu.vserova.task113">BinaryOperation</a></h3>
-<code><a href="BinaryOperation.html#simplify()" title="simplify()">simplify</a>, <a href="BinaryOperation.html#toString()" title="toString()">toString</a></code></div>
+<code><a href="BinaryOperation.html#simplify()" title="simplify()">simplify</a>, <a href="BinaryOperation.html#simplifyOp(ru.nsu.vserova.task113.Expression,ru.nsu.vserova.task113.Expression)" title="simplifyOp(Expression, Expression)">simplifyOp</a>, <a href="BinaryOperation.html#toString()" title="toString()">toString</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-ru.nsu.vserova.task113.Expression">Methods inherited from class&nbsp;<a href="Expression.html#method-summary" title="class in ru.nsu.vserova.task113">Expression</a></h3>
 <code><a href="Expression.html#eval(java.lang.String)" title="eval(String)">eval</a>, <a href="Expression.html#print()" title="print()">print</a>, <a href="Expression.html#println()" title="println()">println</a></code></div>
@@ -226,6 +233,20 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Expression.html#eval(java.util.Map)">eval</a></code>&nbsp;in class&nbsp;<code><a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="recreate(ru.nsu.vserova.task113.Expression,ru.nsu.vserova.task113.Expression)">
+<h3>recreate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="BinaryOperation.html" title="class in ru.nsu.vserova.task113">BinaryOperation</a></span>&nbsp;<span class="element-name">recreate</span><wbr><span class="parameters">(<a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;left,
+ <a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;right)</span></div>
+<div class="block">Создает новую операцию деления с заданными операндами.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="BinaryOperation.html#recreate(ru.nsu.vserova.task113.Expression,ru.nsu.vserova.task113.Expression)">recreate</a></code>&nbsp;in class&nbsp;<code><a href="BinaryOperation.html" title="class in ru.nsu.vserova.task113">BinaryOperation</a></code></dd>
 </dl>
 </div>
 </section>

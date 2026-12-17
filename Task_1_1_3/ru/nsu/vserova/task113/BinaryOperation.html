@@ -69,9 +69,11 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#recreate(ru.nsu.vserova.task113.Expression,ru.nsu.vserova.task113.Expression)" tabindex="0">recreate(Expression, Expression)</a></li>
 <li><a href="#symbol()" tabindex="0">symbol()</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 <li><a href="#simplify()" tabindex="0">simplify()</a></li>
+<li><a href="#simplifyOp(ru.nsu.vserova.task113.Expression,ru.nsu.vserova.task113.Expression)" tabindex="0">simplifyOp(Expression, Expression)</a></li>
 </ol>
 </li>
 </ol>
@@ -153,11 +155,21 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#simplify()" class="member-name-link">simplify</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="BinaryOperation.html" title="class in ru.nsu.vserova.task113">BinaryOperation</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#recreate(ru.nsu.vserova.task113.Expression,ru.nsu.vserova.task113.Expression)" class="member-name-link">recreate</a><wbr>(<a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;left,
+ <a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;right)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Создает новую операцию того же типа.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#simplify()" class="member-name-link">simplify</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Упрощает бинарную операцию.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#simplifyOp(ru.nsu.vserova.task113.Expression,ru.nsu.vserova.task113.Expression)" class="member-name-link">simplifyOp</a><wbr>(<a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;l,
+ <a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;r)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#symbol()" class="member-name-link">symbol</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
@@ -236,6 +248,16 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="recreate(ru.nsu.vserova.task113.Expression,ru.nsu.vserova.task113.Expression)">
+<h3>recreate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type"><a href="BinaryOperation.html" title="class in ru.nsu.vserova.task113">BinaryOperation</a></span>&nbsp;<span class="element-name">recreate</span><wbr><span class="parameters">(<a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;left,
+ <a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;right)</span></div>
+<div class="block">Создает новую операцию того же типа.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="symbol()">
 <h3>symbol</h3>
 <div class="horizontal-scroll">
@@ -271,6 +293,15 @@ loadScripts(document, 'script');</script>
 <dt>Specified by:</dt>
 <dd><code><a href="Expression.html#simplify()">simplify</a></code>&nbsp;in class&nbsp;<code><a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a></code></dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="simplifyOp(ru.nsu.vserova.task113.Expression,ru.nsu.vserova.task113.Expression)">
+<h3>simplifyOp</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a></span>&nbsp;<span class="element-name">simplifyOp</span><wbr><span class="parameters">(<a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;l,
+ <a href="Expression.html" title="class in ru.nsu.vserova.task113">Expression</a>&nbsp;r)</span></div>
 </div>
 </section>
 </li>
