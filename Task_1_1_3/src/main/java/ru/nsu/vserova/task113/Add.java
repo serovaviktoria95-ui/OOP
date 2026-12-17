@@ -40,4 +40,10 @@ public class Add extends BinaryOperation {
     protected int eval(Map<String, Integer> vars) {
         return left.eval(vars) + right.eval(vars);
     }
+
+    /** Создает новую операцию сложения с заданными операндами. */
+    @Override
+    protected BinaryOperation recreate(Expression left, Expression right) {
+        return new Add(left, right);
+    }
 }

@@ -18,4 +18,18 @@ class MulTest {
                 .derivative("x")
                 .eval("x = 5"));
     }
+
+    @Test
+    void testSimplifyMultiplicationByZero() {
+        assertEquals("0",
+                new Mul(new Number(0), new Variable("x"))
+                        .simplify().toString());
+    }
+
+    @Test
+    void testSimplifyMultiplicationByOne() {
+        assertEquals("x",
+                new Mul(new Number(1), new Variable("x"))
+                        .simplify().toString());
+    }
 }

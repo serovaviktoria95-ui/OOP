@@ -38,4 +38,15 @@ public class Number extends Expression {
     protected int eval(Map<String, Integer> vars) {
         return value;
     }
+
+    /** Возвращает значение числа. */
+    public int getValue() {
+        return value;
+    }
+
+    /** Создает копию числа, тк оно уже простейшее выражение. */
+    @Override
+    public Expression simplify() {
+        return new Number(value);
+    }
 }

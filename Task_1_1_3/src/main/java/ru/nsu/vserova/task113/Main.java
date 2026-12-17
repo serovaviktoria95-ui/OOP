@@ -18,9 +18,16 @@ public class Main {
         Expression e = new Parser(input).parse();
         e.println();
 
+        System.out.print("Упрощенное выражение: ");
+        e.simplify().println();
+
         System.out.print("Переменная для дифференцирования: ");
         String var = sc.nextLine();
-        e.derivative(var).println();
+        Expression de = e.derivative(var);
+        de.println();
+
+        System.out.print("Упрощенная производная: ");
+        de.simplify().println();
 
         System.out.print("Означивание (например x = 10; y = 13): ");
         String assignments = sc.nextLine();

@@ -48,4 +48,10 @@ public class Div extends BinaryOperation {
         }
         return left.eval(vars) / right.eval(vars);
     }
+
+    /** Создает новую операцию деления с заданными операндами. */
+    @Override
+    protected BinaryOperation recreate(Expression left, Expression right) {
+        return new Div(left, right);
+    }
 }
